@@ -1,0 +1,42 @@
+﻿@using TravelTorismPlatform.DTOs
+@model List<SelectedTripDTO>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Order Trip Details";
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Trip Name</th>
+            <th scope="col">Note</th>
+            <th scope="col">Unit</th>
+            <th scope="col">Totla Price</th>
+            <th scope="col">Last Modification</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count > 0)
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">@item.Id</td>
+                    <td class="text-center">@item.TripName</td>
+                    <td class="text-center">@item.Note</td>
+                    <td class="text-center">@item.Unit</td>
+                    <td class="text-center">@item.Price</td>
+                    <td class="text-center">@item.LastModificationDate</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-center">No Available Data Yet</td>
+            </tr>
+        }
+
+    </tbody>
+</table>

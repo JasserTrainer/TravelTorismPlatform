@@ -1,0 +1,167 @@
+﻿@using TravelTorismPlatform.DTOs
+@model List<SelectedTripDTO>
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "My Current Order";
+}
+<br />
+<br />
+<br />
+<br />
+<div class="container py-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Service Name</th>
+                <th scope="col">Note</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Totla Price</th>
+                <th scope="col">Employee</th>
+                <th scope="col">Last Modification</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count > 0)
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">@item.Id</td>
+                        <td class="text-center">@item.TripName</td>
+                        <td class="text-center">@item.Note</td>
+                        <td class="text-center">@item.Unit</td>
+                        <td class="text-center">@item.Price</td>
+                        <td class="text-center">@item.EmployeeName</td>
+                        <td class="text-center">@item.LastModificationDate</td>
+                        <td class="text-center">
+                            <a type="button" class="btn btn-danger"
+                                    asp-action="RemoveTrip" asp-route-Id="@item.Id">
+                                Remove Trip
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center">No Available Data Yet</td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+@if (Model.Count > 0)
+{
+    <h3 style="color: #22b3c1; text-align: center; font-family: Arial, sans-serif; font-weight: bold;">Let's Confirm Your Order</h3>
+    <div class="container-fluid py-5" style="background-color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <h6 style="color: #22b3c1; text-transform: uppercase; font-weight: bold;">Confirm Your Reservations</h6>
+                    <div class="contact-form" style="padding: 30px; background-color: #f5f5f5; border: 2px solid #22b3c1; border-radius: 10px;">
+                        <form name="sentMessage" asp-action="CheckoutOrder" method="post">
+                           
+                            <!-- Address Field -->
+                            <div class="control-group" style="margin-bottom: 20px;">
+                                <input type="text" name="address" class="form-control" placeholder="Address"
+                                       required="required"
+                                       style="background-color: white; color: #22b3c1; border: 2px solid #22b3c1; border-radius: 5px; padding: 10px; width: 100%; font-size: 14px;" />
+                            </div>
+
+                            <!-- City Field -->
+                            <div class="control-group" style="margin-bottom: 20px;">
+                                <select name="city" id="city" class="form-control" required="required"
+                                        onchange="updateRegions()"
+                                        style="background-color: white; color: #22b3c1; border: 2px solid #22b3c1; border-radius: 5px; padding: 10px; width: 100%; font-size: 14px;">
+                                    <option value="" disabled selected>Select your city</option>
+                                    <option value="Amman">Amman</option>
+                                    <option value="Irbid">Irbid</option>
+                                    <option value="Zarqa">Zarqa</option>
+                                    <option value="Aqaba">Aqaba</option>
+                                    <option value="Mafraq">Mafraq</option>
+                                    <option value="Madaba">Madaba</option>
+                                </select>
+                            </div>
+
+                            <!-- Region Field -->
+                            <div class="control-group" style="margin-bottom: 20px;">
+                                <select name="region" id="region" class="form-control" required="required"
+                                        style="background-color: white; color: #22b3c1; border: 2px solid #22b3c1; border-radius: 5px; padding: 10px; width: 100%; font-size: 14px;">
+                                    <option value="" disabled selected>Select your region</option>
+                                </select>
+                            </div>
+
+                            <!-- Service Date Field -->
+                            <div class="control-group" style="margin-bottom: 20px;">
+                                <input type="datetime-local" name="servicedate" class="form-control"
+                                       required="required"
+                                       style="background-color: white; color: #22b3c1; border: 2px solid #22b3c1; border-radius: 5px; padding: 10px; width: 100%; font-size: 14px;" />
+                            </div>
+
+                            <!-- Visa Field -->
+                            <div class="control-group" style="margin-bottom: 20px;">
+                                <input type="text" name="visa" class="form-control" placeholder="Visa"
+                                       required="required"
+                                       style="background-color: white; color: #22b3c1; border: 2px solid #22b3c1; border-radius: 5px; padding: 10px; width: 100%; font-size: 14px;" />
+                            </div>
+
+                            <!-- Code Field -->
+                            <div class="control-group" style="margin-bottom: 20px;">
+                                <input type="text" name="code" class="form-control" placeholder="Code"
+                                       required="required"
+                                       style="background-color: white; color: #22b3c1; border: 2px solid #22b3c1; border-radius: 5px; padding: 10px; width: 100%; font-size: 14px;" />
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div style="text-align: center;">
+                                <button class="btn" type="submit"
+                                        style="background-color: #22b3c1; color: white; border: none; border-radius: 5px; padding: 10px 20px; font-size: 16px; font-weight: bold; cursor: pointer;">
+                                    Save
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- JavaScript for Dynamic Region Selection -->
+    <script>
+        function updateRegions() {
+        const city = document.getElementById('city').value;
+        const region = document.getElementById('region');
+        region.innerHTML = ''; // Clear previous options
+
+        const regions = {
+        "Amman": ["Jabal Amman", "Swefieh", "Dabouq", "Khalda"],
+        "Irbid": ["Ramtha", "Al-Husun", "Hawara"],
+        "Zarqa": ["Russeifa", "Al-Dhuleil", "Al-Hallabat"],
+        "Aqaba": ["Al-Kharaibeh", "Al-Quwairah", "Rum Village"],
+        "Mafraq": ["Al-Safawi", "Al-Rwaished", "Al-Zaatari"],
+        "Madaba": ["Mount Nebo", "Al-Mahatta", "Al-Muhaffar"]
+        };
+
+        if (regions[city]) {
+        regions[city].forEach(r => {
+        const option = document.createElement('option');
+        option.value = r;
+        option.textContent = r;
+        region.appendChild(option);
+        });
+        }
+
+        // Add a default "Select your region" option
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Select your region';
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        region.prepend(defaultOption);
+        }
+    </script>
+}

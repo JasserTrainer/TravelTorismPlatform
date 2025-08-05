@@ -1,0 +1,82 @@
+﻿@model List<Category>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Categories";
+}
+
+<div class="page-content page-container" id="page-content">
+    <div class="padding">
+        <div class="row container d-flex justify-content-center">
+            <h4 class="col-8">Category Information</h4>
+            <a type="button" asp-action="CreateCategory" class="col-4 btn btn-info" style="float:right">Create Category</a>
+
+        </div>
+        <div class="row container d-flex justify-content-center">
+            <div class="col-lg-12 grid-margin stretch-card">
+                <br />
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Description</th>
+                                        <th>Status</th>
+                                        <th>Creation Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Count != 0 && Model != null)
+                                    {
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <th>@item.Id</th>
+                                                <th>
+                                                    <img src="~/Uploads/@item.Image" width="50" height="50" />
+                                                </th>
+                                                <th>@item.Name</th>
+                                                <th>@item.Description</th>
+                                                <th>
+                                                @if (!item.IsDeleted)
+                                                {
+                                                    <i class="fas fa-check" style="color: green;"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fas fa-times" style="color: red;"></i>
+                                                }
+                                                </th>
+                                                <th>@item.CreationDate</th>
+                                                
+                                                <td colspan="2">
+                                                    <a asp-action="UpdateCategory"
+                                                            asp-route-Id="@item.Id" type="button" class="btn btn-light">
+                                                        Edit
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="8">No Founded Data For Categories</td>
+                                        </tr>
+                                    }
+
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

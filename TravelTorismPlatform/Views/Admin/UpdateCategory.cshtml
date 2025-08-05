@@ -1,0 +1,32 @@
+﻿@model Category
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Update Category";
+}
+
+<div class="register-container">
+    <div class="register-header">Update Category</div>
+    <div class="row">
+        <div class="col-12">
+            <form class="register-form" asp-action="UpdateCategory" method="post" enctype="multipart/form-data">
+                <input name="categoryId" value="@Model.Id" hidden/>
+                <img src="~/Uploads/@Model.Image" width="100" height="100" style="border:1px solid black;border-radius:50%" />
+                <div class="form-group">
+                    <label for="firstname">Name</label>
+                    <input type="text" id="name" name="name" value="@Model.Name"
+                           required>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Description</label>
+                    <input type="text" id="desc" name="desc" value="@Model.Description" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Image</label>
+                    <input type="file" id="image" name="image" accept="images/*">
+                </div>
+
+                <button type="submit" class="register-button">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>

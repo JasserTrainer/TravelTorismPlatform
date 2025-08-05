@@ -1,0 +1,130 @@
+﻿@using TravelTorismPlatform.DTOs;
+@model Tuple<List<TripDTO>,List<Category>>;
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Trips";
+}
+<div class="page-heading">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h4>Discover Our Amazing Offers</h4>
+                <h2>Amazing Prices &amp; More</h2>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="search-form">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <form id="search-form"  asp-action="SearchTrips" method="post">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <h4>Sort Deals By:</h4>
+                        </div>
+                        <div class="col-lg-4">
+                            <fieldset>
+                                <select name="categoryID" class="form-select" aria-label="Default select example" id="chooseLocation" onChange="this.form.click()">
+                                    @foreach(var item in Model.Item2){
+                                    <option value="@item.Id">@item.Name</option>
+                                    }
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col-lg-4">
+                            <fieldset>
+                                <select name="priceRange" class="form-select" aria-label="Default select example" id="choosePrice" onChange="this.form.click()">
+                                    <option selected>Price Range</option>
+                                    <option value="100">$100 - $250</option>
+                                    <option value="250">$250 - $500</option>
+                                    <option value="500">$500 - $1,000</option>
+                                    <option value="1000">$1,000 - $2,500</option>
+                                    <option value="2500">$2,500+</option>
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col-lg-2">
+                            <fieldset>
+                                <button class="border-button" type="submit">Search Results</button>
+                            </fieldset>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="amazing-deals">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3">
+                <div class="section-heading text-center">
+                    <h2>Best Weekly Offers In Each City</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+                </div>
+            </div>
+            @foreach(var item in Model.Item1){
+            <div class="col-lg-6 col-sm-6">
+                <div class="item">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="image">
+                                    @if (item.Image == "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVWpatZWbs8j6rGvah49EWHr8m6vmywvjUgw&s")
+                                    {
+                                        <img src="@item.Image" alt="">
+
+                                    }
+                                    else
+                                    {
+                                        <img src="~/Uploads/@item.Image" alt="">
+                                    }
+                                   
+                            </div>
+                        </div>
+                        <div class="col-lg-6 align-self-center">
+                            <div class="content">
+                                <span class="info">*Limited Offer Today</span>
+                                <h4>@item.Name</h4>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <i class="fa fa-clock"></i>
+                                        <span class="list">@item.Unit</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <i class="fa fa-map"></i>
+                                        <span class="list">@item.Price</span>
+                                    </div>
+                                </div>
+                                <p>@item.Description</p>
+                                <div class="main-button">
+                                    <a asp-action="Login">Make a Reservation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="call-to-action">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h2>Are You Looking To Travel ?</h2>
+                <h4>Make A Reservation By Clicking The Button</h4>
+            </div>
+            <div class="col-lg-4">
+                <div class="border-button">
+                    <a asp-action="Login">Book Yours Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

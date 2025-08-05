@@ -1,0 +1,93 @@
+﻿@using TravelTorismPlatform.DTOs
+
+@model List<OrderDTO>
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "My Orders ";
+    var isThereComment = ViewBag.IsThereComment;
+}
+
+<br />
+<br />
+@if (isThereComment == false && Model.Count > 0)
+{
+    <br />
+    <br />
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <h6 class="text-primary text-uppercase font-weight-bold">Share Your Feedback</h6>
+                <h1 class="mb-4">We Value Your Opinions</h1>
+                <div class="contact-form p-4" style="background-color: #f8f9fa; border: 2px solid #17a2b8; border-radius: 10px;">
+                    <form name="sentMessage" asp-action="CreateComment" method="post">
+                       
+                        <!-- Note Field -->
+                        <div class="form-group mb-4">
+                            <label for="note" class="font-weight-bold">Note</label>
+                            <textarea class="form-control border-primary" rows="4" placeholder="Write your note here"
+                                      required="required" name="note"
+                                      data-validation-required-message="Please enter your note"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button class="btn btn-primary btn-lg px-5 py-2 font-weight-bold" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<br />
+<br />
+<div class="container py-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Title</th>
+                <th scope="col">Description</th>
+                <th scope="col">CreatedDate</th>
+                <th scope="col">TripDate</th>
+                <th scope="col">TotalPrice</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count > 0)
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">@item.Id</td>
+                        <td class="text-center">@item.Title</td>
+                        <td class="text-center">@item.Description</td>
+                        <td class="text-center">@item.CreatedDate</td>
+                        <td class="text-center">@item.TripDate</td>
+                        <td class="text-center">@item.TotalPrice</td>
+                        <td class="text-center">@item.Status</td>
+                        <td class="text-center">
+                            <a type="button" class="btn btn-outline-info"
+                               asp-action="MyOrderDetails" asp-route-Id="@item.Id">
+                                Get Order Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center">No Available Data Yet</td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>

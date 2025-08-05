@@ -1,0 +1,94 @@
+﻿@using TravelTorismPlatform.DTOs
+@model List<OrderDTO>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Orders";
+}
+
+<div class="page-content page-container" id="page-content">
+    <div class="padding">
+        <div class="row container d-flex justify-content-center">
+            <h4 class="col-12">Orders Information</h4>
+
+        </div>
+        <div class="row container d-flex justify-content-center">
+            <div class="col-lg-12 grid-margin stretch-card">
+                <br />
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Title</th>
+                                        <th>Description</th>
+                                        <th>CreatedDate</th>
+                                        <th>TripDate</th>
+                                        <th>CompletedDate</th>
+                                        <th>TotalPrice</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Count != 0 && Model != null)
+                                    {
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <th>@item.Id</th>
+                                                
+                                                <th>@item.Title</th>
+                                                <th>@item.Description</th>
+
+                                                <th>@item.CreatedDate</th>
+                                                <th>@item.TripDate</th>
+                                                <th>@item.CompletedDate</th>
+                                                <th>@item.TotalPrice</th>
+                                                <th>@item.Status</th>
+
+                                                <td colspan="3">
+                                   
+                                                 
+                                                    @if (@item.IsApproved == null)
+                                                    {
+                                                        <a asp-action="UpdateOrder"
+                                                           asp-route-Id="@item.Id" asp-route-isApproved="true" type="button" class="btn btn-outline-success">
+                                                            Aprrove
+                                                        </a>
+                                                        <a asp-action="UpdateOrder"
+                                                           asp-route-Id="@item.Id" asp-route-isApproved="false" type="button" class="btn btn-outline-danger">
+                                                            Reject
+                                                        </a>
+                                                    }@if (@item.IsApproved == true)
+                                                    {
+                                                        <a asp-action="OrderServiceDetails"
+                                                           asp-route-Id="@item.Id" type="button" class="btn btn-outline-info">
+                                                            Get Details
+                                                        </a>
+
+
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="8">No Founded Data For Orders</td>
+                                        </tr>
+                                    }
+
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
